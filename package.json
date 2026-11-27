@@ -1,0 +1,40 @@
+{
+  "name": "macchiato-vivid",
+  "displayName": "Macchiato Vivid",
+  "description": "Catppuccin Macchiato's window colors with Dracula-style syntax highlighting",
+  "version": "0.5.0",
+  "publisher": "anti049",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Anti049/macchiato-vivid"
+  },
+  "galleryBanner": {
+    "color": "#24273a",
+    "theme": "dark"
+  },
+  "keywords": [
+    "theme",
+    "dark",
+    "catppuccin",
+    "macchiato",
+    "dracula",
+    "vivid"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Macchiato Vivid",
+        "uiTheme": "vs-dark",
+        "path": "./themes/macchiato-vivid-color-theme.json"
+      }
+    ]
+  }
+}

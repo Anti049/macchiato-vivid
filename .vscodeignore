@@ -1,0 +1,5 @@
+# Build tooling stays out of the published extension
+build.py
+node_modules/**
+.github/**
+*.vsix

@@ -1,0 +1,46 @@
+# Publishes Macchiato Vivid to the VS Code Marketplace whenever a version tag (v1.2.3) is pushed.
+# Authentication uses Marketplace Trusted Publishing (GitHub OIDC), so no token is stored in the repo.
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write   # lets the job request the short-lived OIDC credential vsce exchanges with the Marketplace
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Fail early if the tag and package.json disagree, so the published version is always the tagged one
+      - name: Check tag matches package.json version
+        run: |
+          pkg_version=$(node -p "require('./package.json').version")
+          if [ "v$pkg_version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME doesn't match package.json version $pkg_version" >&2
+            exit 1
+          fi
+
+      # Regenerate the theme from the latest official Catppuccin colors (build.py only needs Python's stdlib)
+      - name: Build theme
+        run: python3 build.py
+
+      - name: Publish to the Marketplace
+        run: npx --yes @vscode/vsce publish --oidc
+
+      # Keep the .vsix as a release asset too, for machines that can't reach the Marketplace
+      - name: Package VSIX
+        run: npx --yes @vscode/vsce package -o macchiato-vivid-${GITHUB_REF_NAME#v}.vsix
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vsix
+          path: "*.vsix"
